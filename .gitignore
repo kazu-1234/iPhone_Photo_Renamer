@@ -4,3 +4,4 @@ dist/
 build/
 
 *.exe
+version_history.txt
