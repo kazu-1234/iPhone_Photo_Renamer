@@ -1,0 +1,44 @@
+﻿対応するソースコードの提供
+
+提供方法
+exe と同じ GitHub の Release ページに、iPhone_Photo_Renamer_v1.9.4_sources.zip を置いています。無料で、だれでもダウンロードできます。
+https://github.com/kazu-1234/iPhone_Photo_Renamer/releases/tag/v1.9.4
+exe を配布している間は、ソースも同じ場所で配布します。
+
+iPhone_Photo_Renamer_v1.9.4_sources.zip に入っているもの
+iPhone_Photo_Renamer_v1.9.4.pyw            このアプリのソース
+mingw-w64-x265-4.1-2.src.tar.zst           x265 4.1 のソースとビルド手順
+mingw-w64-libde265-1.0.16-1.src.tar.zst    libde265 1.0.16 のソースとビルド手順
+libheif-1.20.2.tar.gz                      libheif 1.20.2 のソース
+libheif-1.20.2-PKGBUILD                    libheif のビルド手順
+pillow_heif-1.1.1.tar.gz                   pillow_heif のソース
+pillow-11.3.0.tar.gz                       Pillow のソース
+Send2Trash-1.8.3.tar.gz                    Send2Trash のソース
+
+上のファイルの入手元
+https://repo.msys2.org/mingw/sources/mingw-w64-x265-4.1-2.src.tar.zst
+https://repo.msys2.org/mingw/sources/mingw-w64-libde265-1.0.16-1.src.tar.zst
+https://github.com/strukturag/libheif/releases/download/v1.20.2/libheif-1.20.2.tar.gz
+https://github.com/bigcat88/pillow_heif/blob/v1.1.1/libheif/windows/mingw-w64-libheif/PKGBUILD
+https://pypi.org/project/pillow-heif/1.1.1/
+https://pypi.org/project/pillow/11.3.0/
+https://pypi.org/project/Send2Trash/1.8.3/
+
+そのほかの部品のソース
+Python 3.13.7              https://www.python.org/downloads/release/python-3137/
+OpenSSL 3.0.16             https://github.com/openssl/openssl/releases/tag/openssl-3.0.16
+Tcl 8.6.15                 https://github.com/tcltk/tcl/tree/core-8-6-15
+Tk 8.6.15                  https://github.com/tcltk/tk/tree/core-8-6-15
+typing_extensions 4.15.0   https://pypi.org/project/typing-extensions/4.15.0/
+PyInstaller 6.17.0         https://pypi.org/project/pyinstaller/6.17.0/
+GCC 15.2.0                 https://repo.msys2.org/mingw/sources/mingw-w64-gcc-15.2.0-8.src.tar.zst
+winpthreads                https://repo.msys2.org/mingw/sources/
+Pillow の内蔵ライブラリ    版と入手先は pillow-11.3.0.tar.gz の winbuild フォルダーにあります。
+
+exe の作り直し方
+1. Python 3.13.7 を入れます。
+2. 次のコマンドで部品を入れます。
+   pip install pillow==11.3.0 pillow_heif==1.1.1 Send2Trash==1.8.3 pyinstaller==6.17.0
+3. libheif などを差し替えるときは、Python の site-packages フォルダーにある同じ名前の DLL を置き換えます。
+4. 次のコマンドで exe を作ります。
+   pyinstaller --onefile --windowed iPhone_Photo_Renamer_v1.9.4.pyw

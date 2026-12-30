@@ -25,7 +25,7 @@ iPhoneをはじめとするスマートフォンやデジタルカメラで撮�
 
 ## インストール
 
-特別なインストールは不要です。配布された `.exe` ファイルを実行するだけで使用できます。
+特別なインストールは不要です。配布された zip を展開し、中の `.exe` ファイルを実行するだけで使用できます。
 
 ### 開発環境での実行
 Python環境で実行する場合は以下のライブラリが必要です:
@@ -50,5 +50,11 @@ pip install Pillow pillow-heif send2trash
 
 ## ライセンス
 
-本ソフトウェアは [MIT License](LICENSE) の下で公開されています。
-詳細は [LICENSE](LICENSE) ファイルをご確認ください。
+- **ソースコード**: [MIT License](LICENSE)
+- **配布している exe**: [GNU General Public License v3](licenses/GPL-3.0.txt)
+
+exe には、HEIC を扱う部品 `pillow-heif` に付いてくる x265 が含まれます。x265 は GPL の部品なので、exe 全体を GPL v3 の条件で配布します。
+
+- 含まれる部品とライセンスの一覧: [LICENSE-EXE.txt](LICENSE-EXE.txt)
+- 各部品のライセンス原文: [licenses](licenses)
+- 対応するソースコードの入手方法: [SOURCES.txt](SOURCES.txt)
