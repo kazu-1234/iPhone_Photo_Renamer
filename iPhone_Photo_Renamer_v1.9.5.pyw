@@ -1,4 +1,4 @@
-# version: 1.9.4
+# version: 1.9.5
 # -*- coding: utf-8 -*-
 
 import os
@@ -35,8 +35,10 @@ except ImportError:
     Image = None
     ExifTags = None
 
+# HEIC の読み込みには、読み込み専用の pi_heif を使う。
+# pillow_heif は書き出し用に GPL の部品 x265 を含み、exe の配布条件が厳しくなるため使わない。
 try:
-    from pillow_heif import register_heif_opener
+    from pi_heif import register_heif_opener
     register_heif_opener()
     HAS_HEIF_LIB = True
 except ImportError:
@@ -50,7 +52,7 @@ except ImportError:
 # =============================================================================
 # 定数定義
 # =============================================================================
-APP_VERSION = "1.9.4"
+APP_VERSION = "1.9.5"
 APP_TITLE = f"iPhone写真・動画リネーマー v{APP_VERSION}"
 
 # GitHubリポジトリ情報 (EXE化の前に修正してください)
@@ -65,6 +67,8 @@ GITHUB_API_URL = f"https://api.github.com/repos/{GITHUB_USER}/{GITHUB_REPO}/rele
 class ImageRenamerApp(tk.Tk):
     """
     画像や動画を撮影日時順にリネームし、指定フォルダへコピーするためのGUIアプリケーション
+    v1.9.5:
+      - HEIC の読み込み部品を pillow_heif から読み込み専用の pi_heif に変更
     v1.9.4:
       - UIをタブ形式に変更
       - 設定タブの追加（バージョン情報、アップデート確認、免責事項）
@@ -166,7 +170,7 @@ class ImageRenamerApp(tk.Tk):
         heic_frame.pack(anchor=tk.W, pady=(5, 0))
         ttk.Checkbutton(heic_frame, text=".HEIC を .jpg に変換して保存する", variable=self.convert_heic_var).pack(side=tk.LEFT)
         if not HAS_HEIF_LIB:
-            ttk.Label(heic_frame, text="(※pillow-heif未検出のため失敗する可能性があります)", foreground="gray", font=("", 8)).pack(side=tk.LEFT, padx=5)
+            ttk.Label(heic_frame, text="(※pi-heif未検出のため失敗する可能性があります)", foreground="gray", font=("", 8)).pack(side=tk.LEFT, padx=5)
 
         # 3. 実行ボタン
         self.rename_button = ttk.Button(parent, text="名前を変更して新しいフォルダにコピー", command=self.start_rename_process)

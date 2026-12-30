@@ -1,4 +1,4 @@
-# iPhone Photo Renamer v1.9.4
+# iPhone Photo Renamer v1.9.5
 
 iPhoneをはじめとするスマートフォンやデジタルカメラで撮影された写真・動画ファイルの日時情報を元に、ファイル名を一括でリネームし、整理するためのWindows用アプリケーションです。Windowsのエクスプローラー上でiPhoneの画像の並びを整理し、見やすくすることを想定しています。
 
@@ -31,11 +31,11 @@ iPhoneをはじめとするスマートフォンやデジタルカメラで撮�
 Python環境で実行する場合は以下のライブラリが必要です:
 
 ```bash
-pip install Pillow pillow-heif send2trash
+pip install Pillow pi-heif send2trash
 ```
 
 - `Pillow`: 画像処理、EXIF取得
-- `pillow-heif`: HEIC画像の読み込み
+- `pi-heif`: HEIC画像の読み込み
 - `send2trash`: ファイルをゴミ箱に送る機能
 
 ## 免責事項
@@ -44,6 +44,7 @@ pip install Pillow pillow-heif send2trash
 
 ## 更新履歴
 
+- **v1.9.5**: HEIC を読み込む部品を `pi-heif` に変更。動作の変更はなし
 - **v1.9.4**: UIをタブ形式に刷新、アップデート確認機能の追加
 - **v1.9.3**: プログレスバーの不具合修正
 - **v1.9.2**: HEIC変換機能の強化
@@ -51,9 +52,9 @@ pip install Pillow pillow-heif send2trash
 ## ライセンス
 
 - **ソースコード**: [MIT License](LICENSE)
-- **配布している exe**: [GNU General Public License v3](licenses/GPL-3.0.txt)
+- **配布している exe に含まれる部品**: それぞれのライセンス
 
-exe には、HEIC を扱う部品 `pillow-heif` に付いてくる x265 が含まれます。x265 は GPL の部品なので、exe 全体を GPL v3 の条件で配布します。
+exe は、HEIC を読み込むために LGPL v3 の部品 libheif と libde265 を使用しています。
 
 - 含まれる部品とライセンスの一覧: [LICENSE-EXE.txt](LICENSE-EXE.txt)
 - 各部品のライセンス原文: [licenses](licenses)

@@ -1,30 +1,26 @@
 ﻿iPhone Photo Renamer 配布 exe のライセンス
 
-配布している iPhone_Photo_Renamer_v1.9.4.exe は、全体として GNU General Public License v3 の条件で配布します。
-本文は licenses\GPL-3.0.txt にあります。exe には GPL の部品 x265 が含まれるためです。
-利用者は GPL v3 の条件に従って、exe を実行、複製、改変、再配布できます。
-
-自作のソースコード iPhone_Photo_Renamer_v1.9.4.pyw は MIT License です。本文は LICENSE にあります。
+配布している iPhone_Photo_Renamer_v1.9.5.exe には、自作のプログラムと第三者の部品が含まれます。
+自作のプログラムは MIT License です。ソースコードは iPhone_Photo_Renamer_v1.9.5.pyw、本文は LICENSE にあります。
+第三者の部品には、それぞれのライセンスが適用されます。
 
 Copyright (c) 2026 kazu-1234
 
 本ソフトウェアは無保証です。使用はすべて自己責任で行ってください。
 使用により生じたいかなる損害についても、開発者は一切の責任を負いません。
 
-GPL v3 を選んだ理由
-x265 は GPL v2 以降なので、v3 を選べます。
-libheif と libde265 は LGPL v3 以降なので、GPL v3 と組み合わせられます。
-OpenSSL 3.0 の Apache License 2.0 は GPL v3 と両立し、GPL v2 とは両立しません。
+LGPL の部品について
+この exe は、LGPL v3 の部品 libheif と libde265 を使用しています。どちらも変更していない DLL です。
+利用者は、この 2 つを改変した版に差し替えて exe を作り直せます。そのための改変と、不具合を調べるための解析を認めます。
+LGPL v3 と GPL v3 の本文は、licenses\libheif と licenses\libde265 の COPYING にあります。
 
 含まれる部品
 部品                    版                ライセンス                          原文
-x265                    4.1               GPL v2 以降。ここでは v3 を適用     licenses\x265
 libheif                 1.20.2            LGPL v3 以降                        licenses\libheif
 libde265                1.0.16            LGPL v3 以降                        licenses\libde265
-pillow_heif             1.1.1             BSD 3-Clause                        licenses\pillow_heif
+pi_heif                 1.1.1             BSD 3-Clause                        licenses\pi_heif
 Pillow                  11.3.0            MIT-CMU。内蔵ライブラリの分も収録   licenses\Pillow
 Send2Trash              1.8.3             BSD 3-Clause                        licenses\Send2Trash
-typing_extensions       4.15.0            PSF License                         licenses\typing_extensions
 Python                  3.13.7            PSF License。bzip2 などの分も収録   licenses\Python
 OpenSSL                 3.0.16            Apache License 2.0                  licenses\OpenSSL
 Tcl                     8.6.15            Tcl/Tk License                      licenses\Tcl
@@ -34,5 +30,4 @@ winpthreads             mingw-w64         MIT と BSD                          l
 PyInstaller の起動部分  6.17.0            GPL v2 以降と Bootloader Exception  licenses\PyInstaller
 Microsoft C ランタイム  14.42 / UCRT      Microsoft のライセンス条項          licenses\Python の「Additional Conditions for this Windows binary build」
 
-libheif と libde265 は変更していない DLL です。対応するソースから作った DLL に差し替えて、exe を作り直せます。
 ソースコードの入手方法と作り直し方は SOURCES.txt にあります。
